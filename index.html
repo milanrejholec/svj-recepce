@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Rezidence Anděl City – recepce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f7; --bg2: #e3e8f2; --card: #ffffff; --ink: #13204f; --muted: #5d6888;
+    --line: #dfe4ef; --accent: #2f6fe0; --badge: #13204f; --badge-ink: #ffffff; --logo-filter: none;
+    --shadow: 0 6px 24px rgba(19,32,79,.08);
+  }
+  body.noc {
+    --bg: #070d24; --bg2: #0d1638; --card: #111b42; --ink: #e9edf8; --muted: #93a0c4;
+    --line: #22305e; --accent: #7fb0ff; --badge: #e9edf8; --badge-ink: #0b1330;
+    --logo-filter: brightness(0) invert(1); --shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: Inter, "Segoe UI", sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    transition: background .8s, color .8s;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 210px 210px minmax(0, 1fr) 260px; gap: 20px; padding: 30px 36px 26px;
+  }
+  .card { min-width: 0; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); transition: background .8s; }
+  h2 { font: 600 20px Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  /* hlavička */
+  header { display: flex; align-items: center; justify-content: space-between; }
+  header img { height: 206px; filter: var(--logo-filter); transition: filter .8s; }
+  .cas { text-align: right; }
+  .cas .hod { font: 600 120px/1 Montserrat, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cas .den { font: 500 32px Montserrat, sans-serif; color: var(--muted); margin-top: 10px; }
+
+  /* počasí */
+  .pocasi { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; padding: 20px 30px; align-items: center; }
+  .ted { display: flex; align-items: center; gap: 22px; border-right: 1px solid var(--line); height: 100%; }
+  .ted svg { width: 120px; height: 120px; flex: none; }
+  .ted .t { font: 600 84px/1 Montserrat, sans-serif; }
+  .ted .p { font-size: 19px; color: var(--muted); margin-top: 6px; line-height: 1.4; white-space: nowrap; }
+  .ted .p .pp { font: 600 24px Montserrat, sans-serif; color: var(--ink); }
+  .dalsi { text-align: center; }
+  .dalsi .d { font: 600 22px Montserrat, sans-serif; color: var(--muted); text-transform: capitalize; }
+  .dalsi svg { width: 66px; height: 66px; margin: 4px 0; }
+  .dalsi .mm { font: 600 28px Montserrat, sans-serif; }
+  .dalsi .mm span { color: var(--muted); font-weight: 500; }
+  .dalsi .sr { font-size: 18px; color: var(--accent); margin-top: 2px; }
+
+  /* firmy */
+  .firmy { padding: 24px 30px 22px; display: flex; flex-direction: column; min-height: 0; }
+  .firmy-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .firmy-head .vysv { font-size: 18px; color: var(--muted); }
+  #seznam { flex: 1; min-height: 0; column-count: 2; column-gap: 36px; column-fill: auto; column-rule: 1px solid var(--line); font-size: 25px; }
+  .patro { break-inside: auto; }
+  .patro h3 {
+    font: 700 .78em Montserrat, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+    padding: .55em 0 .3em; break-after: avoid;
+  }
+  .patro:first-child h3 { padding-top: 0; }
+  .jed { display: grid; grid-template-columns: 2.6em 1fr; gap: .55em; padding: .22em 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  .jed .c {
+    align-self: start; margin-top: .12em; font: 700 .72em/1.75 Montserrat, sans-serif; text-align: center;
+    background: var(--badge); color: var(--badge-ink); border-radius: .5em; transition: background .8s, color .8s;
+  }
+  .jed .n { line-height: 1.3; font-weight: 500; }
+  .jed .n span { display: inline-block; max-width: 100%; }
+  .jed .n span:not(:last-child)::after { content: "\00a0·"; color: var(--muted); }
+
+  /* zprávy */
+  .zpravy { padding: 22px 30px; display: flex; flex-direction: column; overflow: hidden; }
+  .zpravy-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .tecky { display: flex; gap: 8px; }
+  .tecky i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .4s; }
+  .tecky i.on { background: var(--accent); }
+  #zprava { transition: opacity .6s; }
+  #zprava.skryt { opacity: 0; }
+  #zprava .tit { font: 600 36px/1.2 Montserrat, sans-serif; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #zprava .pop { font-size: 22px; line-height: 1.4; color: var(--muted); margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .stav { font-size: 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Rezidence Anděl City, Karla Engliše 3221/2">
+    <div class="cas"><div class="hod" id="hod">--:--</div><div class="den" id="den"></div></div>
+  </header>
+
+  <section class="card pocasi" id="pocasi"><div class="stav">Načítám počasí…</div></section>
+
+  <section class="card firmy">
+    <div class="firmy-head"><h2>Firmy v domě</h2><span class="vysv">patro · číslo jednotky</span></div>
+    <div id="seznam"></div>
+  </section>
+
+  <section class="card zpravy">
+    <div class="zpravy-head"><h2>Zprávy ČT24</h2><div class="tecky" id="tecky"></div></div>
+    <div id="zprava"><div class="tit">Načítám zprávy…</div><div class="pop"></div></div>
+  </section>
+
+<script>
+"use strict";
+const LAT = 50.0706, LON = 14.4033;
+const RSS = "https://ct24.ceskatelevize.cz/rss/tema/vyber-redakce-84313";
+const MIN = 60 * 1000;
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const uloz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const nacti = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+
+/* ---------- hodiny + den/noc ---------- */
+let slunce = null; // {vychod: Date, zapad: Date}
+function hodiny() {
+  const d = new Date();
+  $("hod").textContent = d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
+  $("den").textContent = d.toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "long" });
+  const vynut = new URLSearchParams(location.search).get("rezim"); // ?rezim=den|noc pro náhled
+  const noc = vynut ? vynut === "noc" : slunce ? (d < slunce.vychod || d > slunce.zapad) : (d.getHours() < 7 || d.getHours() >= 17);
+  document.body.classList.toggle("noc", noc);
+}
+
+/* ---------- ikony počasí (WMO kódy) ---------- */
+const SUN = '<circle cx="32" cy="32" r="11" fill="#f5b81f"/><g stroke="#f5b81f" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M15 49l4-4M45 19l4-4"/></g>';
+const MOON = '<path d="M40 12a20 20 0 1 0 12 30A16 16 0 0 1 40 12z" fill="#c9d4f2"/>';
+const CLOUD = (y = 0, c = "#9aa8c8") => `<path transform="translate(0 ${y})" d="M18 50h30a11 11 0 0 0 0-22 15 15 0 0 0-29-2A12 12 0 0 0 18 50z" fill="${c}"/>`;
+function ikona(code, den = true) {
+  const sl = den ? SUN : MOON;
+  let s;
+  if (code === 0) s = sl;
+  else if (code <= 2) s = `<g transform="translate(-8 -10) scale(.8)">${sl}</g>` + CLOUD(4);
+  else if (code === 3) s = CLOUD(-2);
+  else if (code <= 48) s = CLOUD(-8) + '<g stroke="#9aa8c8" stroke-width="4" stroke-linecap="round"><path d="M12 50h40M18 58h28"/></g>';
+  else if (code <= 67 || (code >= 80 && code <= 82)) s = CLOUD(-8) + '<g stroke="#3b82f6" stroke-width="4" stroke-linecap="round"><path d="M22 48l-3 8M33 48l-3 8M44 48l-3 8"/></g>';
+  else if (code <= 77 || code === 85 || code === 86) s = CLOUD(-8) + '<g fill="#7fb0ff"><circle cx="21" cy="52" r="3.5"/><circle cx="32" cy="57" r="3.5"/><circle cx="43" cy="52" r="3.5"/></g>';
+  else s = CLOUD(-8, "#7d8aa8") + '<path d="M34 44l-8 12h7l-3 9 10-13h-7l3-8z" fill="#f5b81f"/>';
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;
+}
+const POPIS = c => c === 0 ? "Jasno" : c <= 2 ? "Polojasno" : c === 3 ? "Zataženo" : c <= 48 ? "Mlha" :
+  c <= 57 ? "Mrholení" : c <= 67 ? "Déšť" : c <= 77 ? "Sněžení" : c <= 82 ? "Přeháňky" : c <= 86 ? "Sněhové přeháňky" : "Bouřky";
+
+/* ---------- počasí (Open-Meteo) ---------- */
+function vykresliPocasi(w) {
+  const c = w.current, dl = w.daily, box = $("pocasi");
+  slunce = { vychod: new Date(dl.sunrise[0]), zapad: new Date(dl.sunset[0]) };
+  hodiny();
+  box.innerHTML = "";
+  const ted = el("div", "ted");
+  ted.insertAdjacentHTML("beforeend", ikona(c.weather_code, c.is_day === 1));
+  const tx = el("div");
+  tx.append(el("div", "t", Math.round(c.temperature_2m) + "°"));
+  const hm = t => new Date(t).toLocaleTimeString("cs-CZ", { hour: "numeric", minute: "2-digit" });
+  const p = el("div", "p");
+  p.append(el("div", "pp", POPIS(c.weather_code)));
+  p.append(el("div", null, `pocitově ${Math.round(c.apparent_temperature)}° · vítr ${Math.round(c.wind_speed_10m)} km/h`));
+  p.append(el("div", null, `slunce ${hm(dl.sunrise[0])} – ${hm(dl.sunset[0])}`));
+  tx.append(p); ted.append(tx); box.append(ted);
+  for (let i = 0; i < 3; i++) {
+    const d = el("div", "dalsi");
+    const nazev = i === 0 ? "Dnes" : new Date(dl.time[i] + "T12:00").toLocaleDateString("cs-CZ", { weekday: "long" });
+    d.append(el("div", "d", nazev));
+    d.insertAdjacentHTML("beforeend", ikona(dl.weather_code[i]));
+    const mm = el("div", "mm", Math.round(dl.temperature_2m_max[i]) + "° ");
+    mm.append(el("span", null, Math.round(dl.temperature_2m_min[i]) + "°"));
+    d.append(mm);
+    d.append(el("div", "sr", dl.precipitation_probability_max[i] > 0 ? `srážky ${dl.precipitation_probability_max[i]} %` : "bez srážek"));
+    box.append(d);
+  }
+}
+async function pocasi() {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
+    "&timezone=Europe%2FPrague&forecast_days=3";
+  try {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const w = await r.json(); uloz("pocasi", w); vykresliPocasi(w);
+  } catch (e) { const w = nacti("pocasi"); if (w) vykresliPocasi(w); }
+}
+
+/* ---------- firmy ---------- */
+function patroNazev(j) {
+  const p = j.split("/")[0].replace("+", "");
+  return p === "0" ? "Přízemí" : p + ". patro";
+}
+function vykresliFirmy(data) {
+  const s = $("seznam"); s.innerHTML = "";
+  let blok = null, akt = null;
+  for (const j of data.jednotky) {
+    const pn = patroNazev(j.jednotka);
+    if (pn !== akt) { akt = pn; blok = el("div", "patro"); blok.append(el("h3", null, pn)); s.append(blok); }
+    const r = el("div", "jed");
+    r.append(el("div", "c", j.jednotka.includes("/") ? j.jednotka.split("/")[1] : j.jednotka));
+    const n = el("div", "n");
+    for (const f of j.firmy) { if (n.childNodes.length) n.append(" "); n.append(el("span", null, f.nazev)); }
+    r.append(n); blok.append(r);
+  }
+  // největší písmo, při kterém se vše vejde do dvou sloupců (přetečení = další sloupec vpravo)
+  const vejde = fs => { s.style.fontSize = fs + "px"; return s.scrollWidth <= s.clientWidth + 1; };
+  let lo = 14, hi = 34;
+  while (hi - lo > .25) { const m = (lo + hi) / 2; if (vejde(m)) lo = m; else hi = m; }
+  vejde(lo); s.dataset.fs = lo;
+}
+async function firmy() {
+  try {
+    const r = await fetch("firmy.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); uloz("firmy", d); vykresliFirmy(d);
+  } catch (e) { const d = nacti("firmy"); if (d) vykresliFirmy(d); }
+}
+
+/* ---------- zprávy ČT24 ---------- */
+let zpravy = [], zi = 0;
+const cistyText = h => new DOMParser().parseFromString(h || "", "text/html").body.textContent.replace(/\s+/g, " ").trim();
+async function nactiZpravy() {
+  try {
+    const r = await fetch(RSS, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const x = new DOMParser().parseFromString(await r.text(), "text/xml");
+    const items = [...x.querySelectorAll("item")].slice(0, 8).map(i => ({
+      t: cistyText(i.querySelector("title")?.textContent), p: cistyText(i.querySelector("description")?.textContent)
+    })).filter(i => i.t);
+    if (items.length) { zpravy = items; uloz("zpravy", items); }
+  } catch (e) { if (!zpravy.length) zpravy = nacti("zpravy") || []; }
+  const t = $("tecky"); t.innerHTML = ""; zpravy.forEach(() => t.append(el("i")));
+}
+function dalsiZprava() {
+  if (!zpravy.length) return;
+  const box = $("zprava"); box.classList.add("skryt");
+  setTimeout(() => {
+    zi = (zi + 1) % zpravy.length;
+    box.querySelector(".tit").textContent = zpravy[zi].t;
+    box.querySelector(".pop").textContent = zpravy[zi].p;
+    [...$("tecky").children].forEach((d, i) => d.classList.toggle("on", i === zi));
+    box.classList.remove("skryt");
+  }, 600);
+}
+
+/* ---------- start ---------- */
+hodiny(); setInterval(hodiny, 1000);
+pocasi(); setInterval(pocasi, 15 * MIN);
+firmy(); setInterval(firmy, 10 * MIN);
+nactiZpravy().then(() => { zi = -1; dalsiZprava(); });
+setInterval(nactiZpravy, 10 * MIN);
+setInterval(dalsiZprava, 14000);
+document.fonts && document.fonts.ready.then(() => { const d = nacti("firmy"); if (d) vykresliFirmy(d); });
+// denní znovunačtení kvůli aktualizacím stránky
+setInterval(() => { const d = new Date(); if (d.getHours() === 4 && d.getMinutes() === 0) location.reload(); }, MIN);
+</script>
+</body>
+</html>
