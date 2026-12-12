@@ -33,6 +33,9 @@
   body.b header { flex-direction: row-reverse; }
   body.b .cas { text-align: left; }
   body.prechod { opacity: 0; }
+  /* noční klid 0:00–7:00: černá obrazovka (pojistka, i kdyby se monitor nevypnul) */
+  body.spanek { background: #000; }
+  body.spanek > * { visibility: hidden; }
   header { grid-area: head; } .pocasi { grid-area: poc; } .firmy { grid-area: firmy; } .fve { grid-area: fve; } .zpravy { grid-area: zpr; }
   .card { min-width: 0; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); transition: background .8s; }
   h2 { font: 600 20px Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -146,6 +149,7 @@ function hodiny() {
   const vynut = new URLSearchParams(location.search).get("rezim"); // ?rezim=den|noc pro náhled
   const noc = vynut ? vynut === "noc" : slunce ? (d < slunce.vychod || d > slunce.zapad) : (d.getHours() < 7 || d.getHours() >= 17);
   document.body.classList.toggle("noc", noc);
+  document.body.classList.toggle("spanek", d.getHours() < 7);
 }
 
 /* ---------- ikony počasí (WMO kódy) ---------- */
