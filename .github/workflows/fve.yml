@@ -1,0 +1,32 @@
+name: FVE data
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fve
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stáhnout data z VRM
+        env:
+          VRM_SITE: ${{ secrets.VRM_SITE }}
+          VRM_EMBED_TOKEN: ${{ secrets.VRM_EMBED_TOKEN }}
+        run: python3 scripts/fve.py /tmp/fve.json
+      - name: Publikovat do větve data (jediný commit, bez historie)
+        run: |
+          cd /tmp && mkdir pub && cd pub && cp /tmp/fve.json .
+          git init -q -b data && git add fve.json
+          git -c user.name=svj-bot -c user.email=svj-bot@users.noreply.github.com commit -qm "fve $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+      - name: Udržet plánovač aktivní (GitHub vypíná cron po 60 dnech bez commitu)
+        run: |
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $((45*86400)) ]; then
+            git -c user.name=svj-bot -c user.email=svj-bot@users.noreply.github.com commit -q --allow-empty -m "keepalive"
+            git push -q
+          fi
