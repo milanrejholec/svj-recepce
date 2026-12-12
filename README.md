@@ -8,3 +8,4 @@ Statická stránka pro recepci SVJ Karla Engliše 3221/2 (1080×1920, na výšku
 - `?layout=a|b` vynutí rozložení (jinak se střídá každou hodinu); plátno se každé 3 min posune o pár px (ochrana LCD)
 - `oznameni.json` – oznámení SVJ (červený overlay 20 s/min, `od`/`do`); `?test=1` ukáže ukázkové
 - MHD: `scripts/mhd.py` (Golemio PID, secret GOLEMIO_KEY) → `mhd.json` ve větvi data každých 10 min; stránka ukazuje 10 nejbližších odjezdů z Anděla (linka+směr)
+- `jmeniny.json` – statický kalendář jmenin a svátků (MMDD → [jména, svátek]); `scripts/ovzdusi.py` – index kvality ovzduší ČHMÚ (nejbližší stanice) → `ovzdusi.json` ve větvi data

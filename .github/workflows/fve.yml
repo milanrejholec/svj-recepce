@@ -23,9 +23,14 @@ jobs:
           GOLEMIO_KEY: ${{ secrets.GOLEMIO_KEY }}
         continue-on-error: true
         run: python3 scripts/mhd.py /tmp/mhd.json
+      - name: Kvalita ovzduší (Golemio)
+        env:
+          GOLEMIO_KEY: ${{ secrets.GOLEMIO_KEY }}
+        continue-on-error: true
+        run: python3 scripts/ovzdusi.py /tmp/ovzdusi.json
       - name: Publikovat do větve data (jediný commit, bez historie)
         run: |
-          cd /tmp && mkdir pub && cd pub && cp /tmp/fve.json /tmp/mhd.json . 2>/dev/null || true
+          cd /tmp && mkdir pub && cd pub && cp /tmp/fve.json /tmp/mhd.json /tmp/ovzdusi.json . 2>/dev/null || true
           ls *.json
           git init -q -b data && git add *.json
           git -c user.name=svj-bot -c user.email=svj-bot@users.noreply.github.com commit -qm "fve $(date -u +%FT%TZ)"
