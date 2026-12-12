@@ -23,9 +23,17 @@
   body {
     font-family: Inter, "Segoe UI", sans-serif; color: var(--ink);
     background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
-    transition: background .8s, color .8s;
-    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 200px 200px minmax(0, 1fr) 150px 236px; gap: 20px; padding: 30px 36px 26px;
+    transition: background .8s, color .8s, opacity .7s, transform 3s ease-in-out;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 36px 26px;
+    grid-template-rows: 200px 200px minmax(0, 1fr) 150px 236px;
+    grid-template-areas: "head" "poc" "firmy" "fve" "zpr";
   }
+  /* ochrana LCD: varianta B prohazuje rozložení (střídá se po hodině), celé plátno se navíc pomalu posouvá */
+  body.b { grid-template-rows: 200px 236px minmax(0, 1fr) 200px 150px; grid-template-areas: "head" "zpr" "firmy" "poc" "fve"; }
+  body.b header { flex-direction: row-reverse; }
+  body.b .cas { text-align: left; }
+  body.prechod { opacity: 0; }
+  header { grid-area: head; } .pocasi { grid-area: poc; } .firmy { grid-area: firmy; } .fve { grid-area: fve; } .zpravy { grid-area: zpr; }
   .card { min-width: 0; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); transition: background .8s; }
   h2 { font: 600 20px Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
@@ -282,8 +290,28 @@ async function fve() {
   } catch (e) { vykresliFve(nacti("fve")); }
 }
 
+/* ---------- ochrana proti vypálení ---------- */
+const parametr = new URLSearchParams(location.search);
+function rozlozeni() {
+  const chciB = parametr.has("layout") ? parametr.get("layout") === "b" : new Date().getHours() % 2 === 1;
+  if (chciB === document.body.classList.contains("b")) return;
+  document.body.classList.add("prechod");
+  setTimeout(() => {
+    document.body.classList.toggle("b", chciB);
+    const d = nacti("firmy"); if (d) vykresliFirmy(d);
+    document.body.classList.remove("prechod");
+  }, 800);
+}
+let krok = 0;
+function posun() { // kruh o poloměru 12 px, krok každé 3 minuty
+  const a = (krok++ % 12) * Math.PI / 6;
+  document.body.style.transform = `translate(${Math.round(12 * Math.cos(a))}px, ${Math.round(12 * Math.sin(a))}px)`;
+}
+
 /* ---------- start ---------- */
 hodiny(); setInterval(hodiny, 1000);
+rozlozeni(); setInterval(rozlozeni, MIN);
+posun(); setInterval(posun, 3 * MIN);
 pocasi(); setInterval(pocasi, 15 * MIN);
 firmy(); setInterval(firmy, 10 * MIN);
 fve(); setInterval(fve, 5 * MIN);
