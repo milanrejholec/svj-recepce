@@ -143,6 +143,11 @@
   #ozn .l::before { content: "!"; display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #fff; color: #c8102e; letter-spacing: 0; }
   #ozn h2 { font: 700 64px/1.1 Montserrat, sans-serif; margin: 28px 0 22px; color: #fff; text-transform: none; letter-spacing: 0; }
   #ozn p { font-size: 34px; line-height: 1.4; white-space: pre-line; }
+  /* výstrahy ČHMÚ: barva podle stupně */
+  #ozn.zluta .karta { background: #f2b51b; color: #13204f; } #ozn.zluta h2 { color: #13204f; } #ozn.zluta .l::before { background: #13204f; color: #f2b51b; }
+  #ozn.oranzova .karta { background: #e8711c; } #ozn.oranzova .l::before { color: #e8711c; }
+  #ozn .rada { margin-top: 22px; font-size: 28px; line-height: 1.4; font-weight: 500; }
+  #ozn .rada:empty { display: none; }
   #ozn .kdy { margin-top: 30px; font: 600 26px Montserrat, sans-serif; opacity: .9; }
 </style>
 </head>
@@ -176,7 +181,7 @@
     <div id="zprava"><div class="tit">Načítám zprávy…</div><div class="pop"></div></div>
   </section>
 
-<div id="ozn" aria-live="polite"><div class="karta"><div class="l">Oznámení SVJ</div><h2></h2><p></p><div class="kdy"></div></div></div>
+<div id="ozn" aria-live="polite"><div class="karta"><div class="l">Oznámení SVJ</div><h2></h2><p></p><div class="rada"></div><div class="kdy"></div></div></div>
 <script>
 "use strict";
 const LAT = 50.0706, LON = 14.4033;
@@ -463,10 +468,23 @@ function posun() { // kruh o poloměru 12 px, krok každé 3 minuty
 /* ---------- oznámení SVJ (oznameni.json, udržuje Hermes) ---------- */
 let oznameni = [], oi = 0;
 const datum = t => new Date(t).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).replace(", 00:00", "");
+let vystrahy = [];
+const STUPEN = { zluta: "nízký stupeň", oranzova: "vysoký stupeň", cervena: "extrémní stupeň" };
 function aktivni() {
   const t = Date.now();
+  if (parametr.get("test") === "vystraha") return [{ chmu: 1, nadpis: "Náledí", uroven: "oranzova", od: new Date(t).toISOString(), do: new Date(t + 9 * 36e5).toISOString(),
+    text: "Očekává se tvorba ledovky při mrznoucím mrholení.", rada: "Chodit a jezdit velmi opatrně, zvážit nutnost cesty." }];
   if (parametr.has("test")) return [{ nadpis: "Odstávka teplé vody", text: "V úterý 15. 12. od 8:00 do 14:00 nepoteče teplá voda z důvodu opravy výměníku.", do: "2026-12-15T14:00" }];
-  return oznameni.filter(o => (!o.od || Date.parse(o.od) <= t) && (!o.do || Date.parse(o.do) > t));
+  // výstrahy ČHMÚ ukazujeme od 24 h před začátkem až do konce
+  const v = vystrahy.filter(o => Date.parse(o.od) - 864e5 <= t && (!o.do || Date.parse(o.do) > t)).map(o => ({ ...o, chmu: 1 }));
+  return v.concat(oznameni.filter(o => (!o.od || Date.parse(o.od) <= t) && (!o.do || Date.parse(o.do) > t)));
+}
+async function nactiVystrahy() {
+  try {
+    const r = await fetch(MHD.replace("mhd.json", "vystrahy.json") + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); vystrahy = d.vystrahy || []; uloz("vystrahy", vystrahy);
+  } catch (e) { vystrahy = nacti("vystrahy") || []; }
 }
 async function nactiOznameni() {
   try {
@@ -479,9 +497,14 @@ function ukazOznameni() {
   const a = aktivni(), box = $("ozn");
   if (!a.length) { box.classList.remove("vid"); return; }
   const o = a[oi++ % a.length];
+  box.className = o.chmu ? o.uroven : "";
+  box.querySelector(".l").textContent = o.chmu ? "Výstraha ČHMÚ · Praha · " + STUPEN[o.uroven] : "Oznámení SVJ";
   box.querySelector("h2").textContent = o.nadpis || "";
   box.querySelector("p").textContent = o.text || "";
-  box.querySelector(".kdy").textContent = o.do ? "Platí do " + datum(o.do) : "";
+  box.querySelector(".rada").textContent = o.chmu ? o.rada || "" : "";
+  box.querySelector(".kdy").textContent = o.chmu
+    ? (Date.parse(o.od) > Date.now() ? "Od " + datum(o.od) + (o.do ? " do " + datum(o.do) : "") : o.do ? "Platí do " + datum(o.do) : "")
+    : o.do ? "Platí do " + datum(o.do) : "";
   box.classList.add("vid");
   setTimeout(() => box.classList.remove("vid"), parametr.has("test") ? 36e5 : 20000);
 }
@@ -496,7 +519,7 @@ fve(); setInterval(fve, 5 * MIN);
 mhd(); setInterval(mhd, 2 * MIN);
 nactiOvzdusi(); setInterval(nactiOvzdusi, 10 * MIN);
 nactiUvPyl(); setInterval(nactiUvPyl, 30 * MIN); setInterval(vykresliMhd, 20000);
-nactiOznameni().then(ukazOznameni); setInterval(nactiOznameni, 5 * MIN); setInterval(ukazOznameni, MIN);
+Promise.all([nactiOznameni(), nactiVystrahy()]).then(ukazOznameni); setInterval(nactiOznameni, 5 * MIN); setInterval(nactiVystrahy, 5 * MIN); setInterval(ukazOznameni, MIN);
 nactiZpravy().then(() => { zi = -1; dalsiZprava(); });
 setInterval(nactiZpravy, 10 * MIN);
 setInterval(dalsiZprava, 14000);
