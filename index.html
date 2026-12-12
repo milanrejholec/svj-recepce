@@ -25,18 +25,18 @@
     background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
     transition: background .8s, color .8s, opacity .7s, transform 3s ease-in-out;
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 30px 36px 26px;
-    grid-template-rows: 200px 200px minmax(0, 1fr) 150px 236px;
-    grid-template-areas: "head" "poc" "firmy" "fve" "zpr";
+    grid-template-rows: 200px 200px minmax(0, 1fr) 232px 150px 236px;
+    grid-template-areas: "head" "poc" "firmy" "mhd" "fve" "zpr";
   }
   /* ochrana LCD: varianta B prohazuje rozložení (střídá se po hodině), celé plátno se navíc pomalu posouvá */
-  body.b { grid-template-rows: 200px 236px minmax(0, 1fr) 200px 150px; grid-template-areas: "head" "zpr" "firmy" "poc" "fve"; }
+  body.b { grid-template-rows: 200px 236px 232px minmax(0, 1fr) 200px 150px; grid-template-areas: "head" "zpr" "mhd" "firmy" "poc" "fve"; }
   body.b header { flex-direction: row-reverse; }
   body.b .cas { text-align: left; }
   body.prechod { opacity: 0; }
   /* noční klid 0:00–7:00: černá obrazovka (pojistka, i kdyby se monitor nevypnul) */
   body.spanek { background: #000; }
   body.spanek > * { visibility: hidden; }
-  header { grid-area: head; } .pocasi { grid-area: poc; } .firmy { grid-area: firmy; } .fve { grid-area: fve; } .zpravy { grid-area: zpr; }
+  header { grid-area: head; } .pocasi { grid-area: poc; } .firmy { grid-area: firmy; } .fve { grid-area: fve; } .zpravy { grid-area: zpr; } .mhd { grid-area: mhd; }
   .card { min-width: 0; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); transition: background .8s; }
   h2 { font: 600 20px Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
@@ -88,6 +88,19 @@
   .f img + .ico { margin-left: 0; }
   .f .ico { margin-left: auto; padding-left: .5em; min-width: 6.2em; text-align: right; font-size: .74em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+  /* MHD */
+  .mhd { padding: 20px 30px; display: flex; flex-direction: column; gap: 10px; }
+  .mhd-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .mhd-head .vysv { font-size: 16px; color: var(--muted); }
+  #odjezdy { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, 1fr); column-gap: 36px; flex: 1; min-height: 0; }
+  .o { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 14px; border-top: 1px solid var(--line); font-size: 23px; }
+  .o:nth-child(5n+1) { border-top: 0; }
+  .o b { font: 700 21px/1.6 Montserrat, sans-serif; text-align: center; border-radius: 8px; color: #fff; background: #0a78b4; }
+  .o b.t0 { background: #8f1d21; } .o b.t1 { background: #f2b51b; color: #13204f; }
+  .o span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .o em { font: 600 23px Montserrat, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; }
+  .o em small { font-size: .7em; font-weight: 500; color: var(--muted); margin-left: .15em; }
+
   /* FVE */
   .fve { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; align-items: center; padding: 18px 30px; }
   .fve > div { padding: 0 18px; border-left: 1px solid var(--line); }
@@ -138,6 +151,11 @@
   <section class="card firmy">
     <div class="firmy-head"><h2>Firmy v domě</h2><span class="vysv">číslo jednotky · název · IČO</span></div>
     <div id="seznam"></div>
+  </section>
+
+  <section class="card mhd">
+    <div class="mhd-head"><h2>Odjezdy · Anděl</h2><span class="vysv">metro · tramvaj · autobus</span></div>
+    <div id="odjezdy"><div class="stav">Načítám odjezdy…</div></div>
   </section>
 
   <section class="card fve" id="fve">
@@ -337,6 +355,36 @@ async function fve() {
   } catch (e) { vykresliFve(nacti("fve")); }
 }
 
+/* ---------- MHD (mhd.json z Golemio přes GitHub Actions) ---------- */
+const MHD = location.hostname === "localhost" ? "mhd.json" : "https://raw.githubusercontent.com/milanrejholec/svj-recepce/data/mhd.json";
+let mhdData = null;
+function vykresliMhd() {
+  const box = $("odjezdy"), ted = Date.now() / 1000, videno = new Set(), rad = [];
+  for (const o of (mhdData && mhdData.odjezdy) || []) {
+    const k = o.l + "|" + o.c;
+    if (o.ts < ted - 20 || videno.has(k)) continue;
+    videno.add(k); rad.push(o);
+    if (rad.length === 10) break;
+  }
+  box.innerHTML = "";
+  if (!rad.length) { box.append(el("div", "stav", "Odjezdy nejsou k dispozici")); return; }
+  for (const o of rad) {
+    const r = el("div", "o"), min = Math.max(0, Math.floor((o.ts - ted) / 60));
+    r.append(el("b", "t" + o.typ, o.l), el("span", null, o.c));
+    const m = el("em", null, min < 1 ? "teď" : String(min));
+    if (min >= 1) m.append(el("small", null, "min"));
+    r.append(m); box.append(r);
+  }
+}
+async function mhd() {
+  try {
+    const r = await fetch(MHD + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    mhdData = await r.json(); uloz("mhd", mhdData);
+  } catch (e) { mhdData = mhdData || nacti("mhd"); }
+  vykresliMhd();
+}
+
 /* ---------- ochrana proti vypálení ---------- */
 const parametr = new URLSearchParams(location.search);
 function rozlozeni() {
@@ -388,6 +436,7 @@ posun(); setInterval(posun, 3 * MIN);
 pocasi(); setInterval(pocasi, 15 * MIN);
 firmy(); setInterval(firmy, 10 * MIN);
 fve(); setInterval(fve, 5 * MIN);
+mhd(); setInterval(mhd, 2 * MIN); setInterval(vykresliMhd, 20000);
 nactiOznameni().then(ukazOznameni); setInterval(nactiOznameni, 5 * MIN); setInterval(ukazOznameni, MIN);
 nactiZpravy().then(() => { zi = -1; dalsiZprava(); });
 setInterval(nactiZpravy, 10 * MIN);
