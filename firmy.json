@@ -1,38 +1,425 @@
 {
-  "_poznamka": "Seznam firem pro recepční obrazovku. Zdroj: Google Slides (12/2026). jednotka = patro/číslo jednotky.",
-  "jednotky": [
-    { "jednotka": "0", "firmy": [{ "nazev": "Laserové centrum", "ico": "28268016" }] },
-    { "jednotka": "0+/5", "firmy": [{ "nazev": "IFYS s.r.o.", "ico": "27570631" }, { "nazev": "GROWT INVEST s.r.o.", "ico": "28184751" }, { "nazev": "HRADY s.r.o.", "ico": "07267797" }] },
-    { "jednotka": "0+/6", "firmy": [{ "nazev": "Yenda finance s.r.o.", "ico": "05854059" }] },
-    { "jednotka": "0+/8", "firmy": [{ "nazev": "SEBBENE PROPERTY s.r.o.", "ico": "01747983" }] },
-    { "jednotka": "0+/9", "firmy": [{ "nazev": "A. K. Slepička" }, { "nazev": "Mgr. K. Korenova, advokátka" }, { "nazev": "1. Insolvenční společnost v.o.s.", "ico": "09795359" }] },
-    { "jednotka": "0+/10", "firmy": [{ "nazev": "K AUDIT", "ico": "26502844" }] },
-    { "jednotka": "0+/11", "firmy": [{ "nazev": "HANEX GROUP s.r.o.", "ico": "25079336" }, { "nazev": "PRAGUE s.r.o.", "ico": "27090248" }] },
-    { "jednotka": "0+/12", "firmy": [{ "nazev": "RENT OFFICE", "ico": "25743201" }, { "nazev": "MBMS a.s.", "ico": "25668498" }, { "nazev": "COLEC a.s.", "ico": "27947360" }, { "nazev": "PETOREAL a.s.", "ico": "28222962" }, { "nazev": "EŽEL s.r.o." }, { "nazev": "WASE PRO a.s." }, { "nazev": "ŠIMKOVÁ OFFICE CENTRE a.s." }, { "nazev": "4 FUND BAUERA ESTATE s.r.o." }] },
-    { "jednotka": "0+/13", "firmy": [{ "nazev": "SK ÚČETNICTVÍ s.r.o." }] },
-    { "jednotka": "0+/14", "firmy": [{ "nazev": "Dermatovenerologie" }, { "nazev": "Lymfologické centrum", "ico": "07464789" }] },
-    { "jednotka": "0+/16", "firmy": [{ "nazev": "ARTQUADRUM s.r.o.", "ico": "27607852" }, { "nazev": "NAMARIS s.r.o.", "ico": "28934130" }, { "nazev": "GASPIK TRADE s.r.o.", "ico": "27615961" }] },
-    { "jednotka": "1/23", "firmy": [{ "nazev": "EUROCORP TRADE s.r.o.", "ico": "03111199" }] },
-    { "jednotka": "1/28", "firmy": [{ "nazev": "KONTEX TRADE INTERNATIONAL s.r.o.", "ico": "24827061" }, { "nazev": "SUPRA ART s.r.o.", "ico": "02976943" }, { "nazev": "IVAGARANT s.r.o." }] },
-    { "jednotka": "1/29", "firmy": [{ "nazev": "ATREY s.r.o.", "ico": "00674273" }] },
-    { "jednotka": "1/30", "firmy": [{ "nazev": "MARKMONT s.r.o." }] },
-    { "jednotka": "2/38", "firmy": [{ "nazev": "SILESIA MEDICAL s.r.o." }] },
-    { "jednotka": "2/41", "firmy": [{ "nazev": "CENEGA CZECH s.r.o.", "ico": "61065056" }, { "nazev": "1C PUBLISHING s.r.o." }, { "nazev": "SIANT GROUP s.r.o.", "ico": "27944417" }, { "nazev": "SIANT BUILDING s.r.o.", "ico": "28448782" }] },
-    { "jednotka": "2/45", "firmy": [{ "nazev": "ADGENCY BUILDING s.r.o.", "ico": "24163295" }] },
-    { "jednotka": "2/46", "firmy": [{ "nazev": "COMDEAL s.r.o.", "ico": "29003164" }] },
-    { "jednotka": "2/48", "firmy": [{ "nazev": "KRUKIN SOLTEX s.r.o.", "ico": "27615308" }, { "nazev": "ERK TEXTILIE s.r.o.", "ico": "06793371" }] },
-    { "jednotka": "3/59", "firmy": [{ "nazev": "VENS s.r.o.", "ico": "48035441" }, { "nazev": "ACE DEVELOPMENT s.r.o.", "ico": "04273869" }, { "nazev": "JC BUILDING s.r.o.", "ico": "04470044" }, { "nazev": "GLAM LIVING s.r.o.", "ico": "04033809" }, { "nazev": "AC INVESTMENT s.r.o.", "ico": "11762829" }, { "nazev": "REZIDENCE ZLATNÍKY s.r.o.", "ico": "06374905" }, { "nazev": "BLACK MAGIC SYSTEMS s.r.o.", "ico": "02371677" }, { "nazev": "MONEY 4 YOU s.r.o.", "ico": "28242793" }] },
-    { "jednotka": "3/60", "firmy": [{ "nazev": "RE/MAX Panorama", "ico": "04394364" }, { "nazev": "Translation point s.r.o.", "ico": "04394364" }, { "nazev": "JUDr. R. Gerstnerová", "ico": "63631733" }, { "nazev": "M. Gerstner", "ico": "65193997" }] },
-    { "jednotka": "4/64", "firmy": [{ "nazev": "DIMONA s.r.o.", "ico": "28372905" }] },
-    { "jednotka": "4/67", "firmy": [{ "nazev": "VMT UNION s.r.o.", "ico": "24801887" }, { "nazev": "ORDINACE U ZVONU s.r.o.", "ico": "05566312" }, { "nazev": "HRADEČANSKÁ LÉKÁRENSKÁ SPOLEČNOST s.r.o.", "ico": "24227030" }] },
-    { "jednotka": "4/69", "firmy": [{ "nazev": "APART RENT HOTEL s.r.o." }] },
-    { "jednotka": "5/80", "firmy": [{ "nazev": "MIDANA s.r.o.", "ico": "27922146" }] },
-    { "jednotka": "5/89", "firmy": [{ "nazev": "PETRONIA HOUSE s.r.o.", "ico": "24208370" }] },
-    { "jednotka": "5/92", "firmy": [{ "nazev": "RENY FOND s.r.o." }] },
-    { "jednotka": "6/107", "firmy": [{ "nazev": "OST COMPANY s.r.o." }] },
-    { "jednotka": "6/108", "firmy": [{ "nazev": "FARAMOND EQUILITY a.s.", "ico": "09308652" }] },
-    { "jednotka": "7/119", "firmy": [{ "nazev": "ONLINE s.r.o." }] },
-    { "jednotka": "7/121", "firmy": [{ "nazev": "KOP TXEQUIA s.r.o.", "ico": "27074421" }] },
-    { "jednotka": "7/124", "firmy": [{ "nazev": "TRAIECTICIA PECUNIA s.r.o.", "ico": "27182657" }, { "nazev": "ROLERO GROUP s.r.o.", "ico": "05038880" }, { "nazev": "FUTURE PRO NOBIS s.r.o.", "ico": "26400359" }] }
-  ]
+ "_poznamka": "Seznam firem pro recepční obrazovku. Zdroj: Google Slides (12/2026). jednotka = patro/číslo jednotky.",
+ "jednotky": [
+  {
+   "jednotka": "0",
+   "firmy": [
+    {
+     "nazev": "Laserové centrum",
+     "ico": "28268016"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/5",
+   "firmy": [
+    {
+     "nazev": "IFYS s.r.o.",
+     "ico": "27570631"
+    },
+    {
+     "nazev": "Growt Invest s.r.o.",
+     "ico": "28184751"
+    },
+    {
+     "nazev": "HRADY.CZ s.r.o.",
+     "ico": "07267797"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/6",
+   "firmy": [
+    {
+     "nazev": "Yenda finance s.r.o.",
+     "ico": "05854059"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/8",
+   "firmy": [
+    {
+     "nazev": "SEBBENE Property s.r.o.",
+     "ico": "01747983"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/9",
+   "firmy": [
+    {
+     "nazev": "A. K. Slepička"
+    },
+    {
+     "nazev": "Mgr. K. Korenová, advokátka"
+    },
+    {
+     "nazev": "I. Insolvenční společnost v.o.s.",
+     "ico": "09795359"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/10",
+   "firmy": [
+    {
+     "nazev": "K audit s.r.o.",
+     "ico": "26502844"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/11",
+   "firmy": [
+    {
+     "nazev": "HANEX GROUP s.r.o.",
+     "ico": "25079336"
+    },
+    {
+     "nazev": "Prague s.r.o.",
+     "ico": "27090248"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/12",
+   "firmy": [
+    {
+     "nazev": "RENT OFFICE a.s.",
+     "ico": "25743201"
+    },
+    {
+     "nazev": "MBMS a.s.",
+     "ico": "25668498"
+    },
+    {
+     "nazev": "CoLeC a.s.",
+     "ico": "27947360"
+    },
+    {
+     "nazev": "PETO Real a.s.",
+     "ico": "28222962"
+    },
+    {
+     "nazev": "EŽEL s.r.o."
+    },
+    {
+     "nazev": "WASE PRO a.s."
+    },
+    {
+     "nazev": "Šimková Office Centre a.s."
+    },
+    {
+     "nazev": "4 Fund Bauera Estate s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/13",
+   "firmy": [
+    {
+     "nazev": "SK Účetnictví s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/14",
+   "firmy": [
+    {
+     "nazev": "Dermatovenerologie"
+    },
+    {
+     "nazev": "Lymfologické centrum",
+     "ico": "07464789"
+    }
+   ]
+  },
+  {
+   "jednotka": "0+/16",
+   "firmy": [
+    {
+     "nazev": "ARTQUADRUM s.r.o.",
+     "ico": "27607852"
+    },
+    {
+     "nazev": "NAMARIS s.r.o.",
+     "ico": "28934130"
+    },
+    {
+     "nazev": "Gaspik Trade s.r.o.",
+     "ico": "27615961"
+    }
+   ]
+  },
+  {
+   "jednotka": "1/23",
+   "firmy": [
+    {
+     "nazev": "EUROCORP TRADE s.r.o.",
+     "ico": "03111199"
+    }
+   ]
+  },
+  {
+   "jednotka": "1/28",
+   "firmy": [
+    {
+     "nazev": "Kontex Trade International s.r.o.",
+     "ico": "24827061"
+    },
+    {
+     "nazev": "SUPRA.ART s.r.o.",
+     "ico": "02976943"
+    },
+    {
+     "nazev": "IVAGARANT s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "1/29",
+   "firmy": [
+    {
+     "nazev": "ATREY s.r.o.",
+     "ico": "00674273"
+    }
+   ]
+  },
+  {
+   "jednotka": "1/30",
+   "firmy": [
+    {
+     "nazev": "Markmont s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "2/38",
+   "firmy": [
+    {
+     "nazev": "Silesia Medical s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "2/41",
+   "firmy": [
+    {
+     "nazev": "CENEGA CZECH s.r.o.",
+     "ico": "61065056"
+    },
+    {
+     "nazev": "1C Publishing s.r.o."
+    },
+    {
+     "nazev": "SIANT GROUP s.r.o.",
+     "ico": "27944417"
+    },
+    {
+     "nazev": "SIANT BUILDING s.r.o.",
+     "ico": "28448782"
+    }
+   ]
+  },
+  {
+   "jednotka": "2/45",
+   "firmy": [
+    {
+     "nazev": "Adgency building s.r.o.",
+     "ico": "24163295"
+    }
+   ]
+  },
+  {
+   "jednotka": "2/46",
+   "firmy": [
+    {
+     "nazev": "Comdeal s.r.o.",
+     "ico": "29003164"
+    }
+   ]
+  },
+  {
+   "jednotka": "2/48",
+   "firmy": [
+    {
+     "nazev": "KRUKIN SOLTEX s.r.o.",
+     "ico": "27615308"
+    },
+    {
+     "nazev": "ERK TEXTILE s.r.o.",
+     "ico": "06793371"
+    }
+   ]
+  },
+  {
+   "jednotka": "3/59",
+   "firmy": [
+    {
+     "nazev": "VENS s.r.o.",
+     "ico": "48035441"
+    },
+    {
+     "nazev": "ACE Development s.r.o.",
+     "ico": "04273869"
+    },
+    {
+     "nazev": "JC Building s.r.o.",
+     "ico": "04470044"
+    },
+    {
+     "nazev": "Glam Living s.r.o.",
+     "ico": "04033809"
+    },
+    {
+     "nazev": "AC Investment Group s.r.o.",
+     "ico": "11762829"
+    },
+    {
+     "nazev": "Rezidence Zlatníky s.r.o.",
+     "ico": "06374905"
+    },
+    {
+     "nazev": "Black Magic Systems s.r.o.",
+     "ico": "02371677"
+    },
+    {
+     "nazev": "Money 4 You s.r.o.",
+     "ico": "28242793"
+    }
+   ]
+  },
+  {
+   "jednotka": "3/60",
+   "firmy": [
+    {
+     "nazev": "RE/MAX Panorama"
+    },
+    {
+     "nazev": "Translation Point s.r.o.",
+     "ico": "04394364"
+    },
+    {
+     "nazev": "JUDr. Radka Gerstnerová, advokátka",
+     "ico": "63631733"
+    },
+    {
+     "nazev": "Miloš Gerstner",
+     "ico": "65193997"
+    }
+   ]
+  },
+  {
+   "jednotka": "4/64",
+   "firmy": [
+    {
+     "nazev": "Dimona s.r.o.",
+     "ico": "28372905"
+    }
+   ]
+  },
+  {
+   "jednotka": "4/67",
+   "firmy": [
+    {
+     "nazev": "VMT Union s.r.o.",
+     "ico": "24801887"
+    },
+    {
+     "nazev": "Ordinace u zvonu s.r.o.",
+     "ico": "05566312"
+    },
+    {
+     "nazev": "Hradčanská lékárenská společnost s.r.o.",
+     "ico": "24227030"
+    }
+   ]
+  },
+  {
+   "jednotka": "4/69",
+   "firmy": [
+    {
+     "nazev": "Apart Rent Hotel s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "5/80",
+   "firmy": [
+    {
+     "nazev": "Midana s.r.o.",
+     "ico": "27922146"
+    }
+   ]
+  },
+  {
+   "jednotka": "5/89",
+   "firmy": [
+    {
+     "nazev": "Petronia House s.r.o.",
+     "ico": "24208370"
+    }
+   ]
+  },
+  {
+   "jednotka": "5/92",
+   "firmy": [
+    {
+     "nazev": "Reny Fond s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "6/107",
+   "firmy": [
+    {
+     "nazev": "OST Company s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "6/108",
+   "firmy": [
+    {
+     "nazev": "Faramond Equity a.s.",
+     "ico": "09308652"
+    }
+   ]
+  },
+  {
+   "jednotka": "7/119",
+   "firmy": [
+    {
+     "nazev": "Online s.r.o."
+    }
+   ]
+  },
+  {
+   "jednotka": "7/121",
+   "firmy": [
+    {
+     "nazev": "KOP TXEQUIA s.r.o.",
+     "ico": "27074421"
+    }
+   ]
+  },
+  {
+   "jednotka": "7/124",
+   "firmy": [
+    {
+     "nazev": "Traiecticia pecunia s.r.o.",
+     "ico": "27182657"
+    },
+    {
+     "nazev": "Rolero group s.r.o.",
+     "ico": "05038880"
+    },
+    {
+     "nazev": "Future pro Nobis s.r.o.",
+     "ico": "26400359"
+    }
+   ]
+  }
+ ]
 }
