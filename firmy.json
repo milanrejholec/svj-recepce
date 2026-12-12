@@ -6,7 +6,8 @@
    "firmy": [
     {
      "nazev": "Laserové centrum",
-     "ico": "28268016"
+     "ico": "28268016",
+     "logo": "loga/28268016.png"
     }
    ]
   },
@@ -49,10 +50,12 @@
    "jednotka": "0+/9",
    "firmy": [
     {
-     "nazev": "A. K. Slepička"
+     "nazev": "Advokátní kancelář Mgr. Petr Slepička",
+     "ico": "71347305"
     },
     {
-     "nazev": "Mgr. K. Korenová, advokátka"
+     "nazev": "Mgr. Klára Kořenová, advokátka",
+     "ico": "09615326"
     },
     {
      "nazev": "I. Insolvenční společnost v.o.s.",
@@ -74,7 +77,8 @@
    "firmy": [
     {
      "nazev": "HANEX GROUP s.r.o.",
-     "ico": "25079336"
+     "ico": "25079336",
+     "logo": "loga/25079336.png"
     },
     {
      "nazev": "Prague s.r.o.",
@@ -105,10 +109,12 @@
      "nazev": "EŽEL s.r.o."
     },
     {
-     "nazev": "WASE PRO a.s."
+     "nazev": "WASEPRO a.s.",
+     "ico": "28222946"
     },
     {
-     "nazev": "Šimková Office Centre a.s."
+     "nazev": "Šimkova office centre a.s.",
+     "ico": "27865258"
     },
     {
      "nazev": "4 Fund Bauera Estate s.r.o."
@@ -131,7 +137,8 @@
     },
     {
      "nazev": "Lymfologické centrum",
-     "ico": "07464789"
+     "ico": "07464789",
+     "logo": "loga/07464789.svg"
     }
    ]
   },
@@ -157,7 +164,8 @@
    "firmy": [
     {
      "nazev": "EUROCORP TRADE s.r.o.",
-     "ico": "03111199"
+     "ico": "03111199",
+     "logo": "loga/03111199.png"
     }
    ]
   },
@@ -190,7 +198,8 @@
    "jednotka": "1/30",
    "firmy": [
     {
-     "nazev": "Markmont s.r.o."
+     "nazev": "Markmont s.r.o.",
+     "ico": "28175425"
     }
    ]
   },
@@ -198,7 +207,8 @@
    "jednotka": "2/38",
    "firmy": [
     {
-     "nazev": "Silesia Medical s.r.o."
+     "nazev": "SILESIA MEDICAL s.r.o.",
+     "ico": "46576398"
     }
    ]
   },
@@ -210,7 +220,8 @@
      "ico": "61065056"
     },
     {
-     "nazev": "1C Publishing s.r.o."
+     "nazev": "Fulqrum Publishing s.r.o.",
+     "ico": "26688417"
     },
     {
      "nazev": "SIANT GROUP s.r.o.",
@@ -294,7 +305,8 @@
    "jednotka": "3/60",
    "firmy": [
     {
-     "nazev": "RE/MAX Panorama"
+     "nazev": "RE/MAX Panorama",
+     "logo": "loga/remax.svg"
     },
     {
      "nazev": "Translation Point s.r.o.",

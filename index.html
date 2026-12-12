@@ -65,21 +65,28 @@
   .firmy { padding: 24px 30px 22px; display: flex; flex-direction: column; min-height: 0; }
   .firmy-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
   .firmy-head .vysv { font-size: 18px; color: var(--muted); }
-  #seznam { flex: 1; min-height: 0; column-count: 2; column-gap: 36px; column-fill: auto; column-rule: 1px solid var(--line); font-size: 25px; }
-  .patro { break-inside: auto; }
-  .patro h3 {
-    font: 700 .78em Montserrat, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
-    padding: .55em 0 .3em; break-after: avoid;
+  /* seznam se plynule posouvá nahoru ve smyčce (vejde se libovolný počet firem) */
+  #seznam {
+    flex: 1; min-height: 0; overflow: hidden; font-size: 27px;
+    -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
   }
-  .patro:first-child h3 { padding-top: 0; }
-  .jed { display: grid; grid-template-columns: 2.6em 1fr; gap: .55em; padding: .22em 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  #pas { will-change: transform; }
+  .patro h3 {
+    font: 700 .74em Montserrat, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+    padding: .9em 0 .35em;
+  }
+  .jed { display: grid; grid-template-columns: 2.6em 1fr; gap: .6em; padding: .3em 0; border-top: 1px solid var(--line); }
   .jed .c {
-    align-self: start; margin-top: .12em; font: 700 .72em/1.75 Montserrat, sans-serif; text-align: center;
+    align-self: start; margin-top: .2em; font: 700 .72em/1.75 Montserrat, sans-serif; text-align: center;
     padding: 0 .4em; background: var(--badge); color: var(--badge-ink); border-radius: .5em; transition: background .8s, color .8s;
   }
-  .jed .n { line-height: 1.3; font-weight: 500; }
-  .jed .n span { display: inline-block; max-width: 100%; }
-  .jed .n span:not(:last-child)::after { content: "\00a0·"; color: var(--muted); }
+  .f { display: flex; align-items: center; gap: .5em; min-height: 1.5em; line-height: 1.3; }
+  .f .nm { font-weight: 500; }
+  .f img { height: 1.25em; max-width: 4.6em; object-fit: contain; flex: none; background: #fff; padding: .14em .32em; border-radius: .28em; box-sizing: content-box; }
+  .f img { margin-left: auto; }
+  .f img + .ico { margin-left: 0; }
+  .f .ico { margin-left: auto; padding-left: .5em; min-width: 6.2em; text-align: right; font-size: .74em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* FVE */
   .fve { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; align-items: center; padding: 18px 30px; }
@@ -113,7 +120,7 @@
   <section class="card pocasi" id="pocasi"><div class="stav">Načítám počasí…</div></section>
 
   <section class="card firmy">
-    <div class="firmy-head"><h2>Firmy v domě</h2><span class="vysv">patro · číslo jednotky</span></div>
+    <div class="firmy-head"><h2>Firmy v domě</h2><span class="vysv">číslo jednotky · název · IČO</span></div>
     <div id="seznam"></div>
   </section>
 
@@ -218,21 +225,40 @@ function patroNazev(j) {
 }
 function vykresliFirmy(data) {
   const s = $("seznam"); s.innerHTML = "";
+  const pas = el("div"); pas.id = "pas"; s.append(pas);
+  const obsah = el("div");
   let blok = null, akt = null;
   for (const j of data.jednotky) {
     const pn = patroNazev(j.jednotka);
-    if (pn !== akt) { akt = pn; blok = el("div", "patro"); blok.append(el("h3", null, pn)); s.append(blok); }
+    if (pn !== akt) { akt = pn; blok = el("div", "patro"); blok.append(el("h3", null, pn)); obsah.append(blok); }
     const r = el("div", "jed");
     r.append(el("div", "c", j.jednotka.includes("/") ? j.jednotka.split("/")[1] : j.jednotka));
-    const n = el("div", "n");
-    for (const f of j.firmy) { if (n.childNodes.length) n.append(" "); n.append(el("span", null, f.nazev)); }
+    const n = el("div");
+    for (const f of j.firmy) {
+      const radek = el("div", "f");
+      radek.append(el("span", "nm", f.nazev));
+      if (f.logo) { const i = el("img"); i.src = f.logo; i.alt = ""; i.onerror = () => i.remove(); radek.append(i); }
+      if (f.ico) radek.append(el("span", "ico", "IČO " + f.ico));
+      n.append(radek);
+    }
     r.append(n); blok.append(r);
   }
-  // největší písmo, při kterém se vše vejde do dvou sloupců (přetečení = další sloupec vpravo)
-  const vejde = fs => { s.style.fontSize = fs + "px"; return s.scrollWidth <= s.clientWidth + 1; };
-  let lo = 14, hi = 34;
-  while (hi - lo > .25) { const m = (lo + hi) / 2; if (vejde(m)) lo = m; else hi = m; }
-  vejde(lo); s.dataset.fs = lo;
+  pas.append(obsah);
+  rolovani(s, pas, obsah);
+}
+let rolAnim = null;
+function rolovani(okno, pas, obsah) {
+  if (rolAnim) rolAnim.cancel();
+  if (obsah.offsetHeight <= okno.clientHeight) return;          // vejde se → stojí
+  const mezera = el("div"); mezera.style.height = "2.5em";
+  obsah.append(mezera); pas.append(obsah.cloneNode(true));       // druhá kopie pro plynulou smyčku
+  const delka = obsah.offsetHeight, jizda = delka / 26 * 1000, stani = 4000;   // 26 px/s, 4 s stát nahoře
+  const k = stani / (stani + jizda);
+  rolAnim = pas.animate([
+    { transform: "translateY(0)", offset: 0 },
+    { transform: "translateY(0)", offset: k },
+    { transform: `translateY(${-delka}px)`, offset: 1 },
+  ], { duration: stani + jizda, iterations: Infinity, easing: "linear" });
 }
 async function firmy() {
   try {
