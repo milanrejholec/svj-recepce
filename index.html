@@ -109,6 +109,22 @@
   #zprava .tit { font: 600 34px/1.2 Montserrat, sans-serif; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #zprava .pop { font-size: 22px; line-height: 1.4; color: var(--muted); margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .stav { font-size: 16px; color: var(--muted); }
+
+  /* oznámení SVJ: červený overlay, 20 s z každé minuty, jen když je nějaké aktivní */
+  #ozn {
+    position: fixed; inset: -40px; z-index: 10; display: flex; align-items: center; padding: 100px;
+    background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .8s;
+  }
+  #ozn.vid { opacity: 1; }
+  #ozn .karta {
+    width: 100%; background: #c8102e; color: #fff; border-radius: 28px; padding: 56px 60px 60px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  #ozn .l { font: 700 22px Montserrat, sans-serif; letter-spacing: .16em; text-transform: uppercase; opacity: .85; display: flex; gap: .7em; align-items: center; }
+  #ozn .l::before { content: "!"; display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #fff; color: #c8102e; letter-spacing: 0; }
+  #ozn h2 { font: 700 64px/1.1 Montserrat, sans-serif; margin: 28px 0 22px; color: #fff; text-transform: none; letter-spacing: 0; }
+  #ozn p { font-size: 34px; line-height: 1.4; white-space: pre-line; }
+  #ozn .kdy { margin-top: 30px; font: 600 26px Montserrat, sans-serif; opacity: .9; }
 </style>
 </head>
 <body>
@@ -136,6 +152,7 @@
     <div id="zprava"><div class="tit">Načítám zprávy…</div><div class="pop"></div></div>
   </section>
 
+<div id="ozn" aria-live="polite"><div class="karta"><div class="l">Oznámení SVJ</div><h2></h2><p></p><div class="kdy"></div></div></div>
 <script>
 "use strict";
 const LAT = 50.0706, LON = 14.4033;
@@ -338,6 +355,32 @@ function posun() { // kruh o poloměru 12 px, krok každé 3 minuty
   document.body.style.transform = `translate(${Math.round(12 * Math.cos(a))}px, ${Math.round(12 * Math.sin(a))}px)`;
 }
 
+/* ---------- oznámení SVJ (oznameni.json, udržuje Hermes) ---------- */
+let oznameni = [], oi = 0;
+const datum = t => new Date(t).toLocaleString("cs-CZ", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }).replace(", 00:00", "");
+function aktivni() {
+  const t = Date.now();
+  if (parametr.has("test")) return [{ nadpis: "Odstávka teplé vody", text: "V úterý 15. 12. od 8:00 do 14:00 nepoteče teplá voda z důvodu opravy výměníku.", do: "2026-12-15T14:00" }];
+  return oznameni.filter(o => (!o.od || Date.parse(o.od) <= t) && (!o.do || Date.parse(o.do) > t));
+}
+async function nactiOznameni() {
+  try {
+    const r = await fetch("oznameni.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); oznameni = d.oznameni || []; uloz("oznameni", oznameni);
+  } catch (e) { oznameni = nacti("oznameni") || []; }
+}
+function ukazOznameni() {
+  const a = aktivni(), box = $("ozn");
+  if (!a.length) { box.classList.remove("vid"); return; }
+  const o = a[oi++ % a.length];
+  box.querySelector("h2").textContent = o.nadpis || "";
+  box.querySelector("p").textContent = o.text || "";
+  box.querySelector(".kdy").textContent = o.do ? "Platí do " + datum(o.do) : "";
+  box.classList.add("vid");
+  setTimeout(() => box.classList.remove("vid"), parametr.has("test") ? 36e5 : 20000);
+}
+
 /* ---------- start ---------- */
 hodiny(); setInterval(hodiny, 1000);
 rozlozeni(); setInterval(rozlozeni, MIN);
@@ -345,6 +388,7 @@ posun(); setInterval(posun, 3 * MIN);
 pocasi(); setInterval(pocasi, 15 * MIN);
 firmy(); setInterval(firmy, 10 * MIN);
 fve(); setInterval(fve, 5 * MIN);
+nactiOznameni().then(ukazOznameni); setInterval(nactiOznameni, 5 * MIN); setInterval(ukazOznameni, MIN);
 nactiZpravy().then(() => { zi = -1; dalsiZprava(); });
 setInterval(nactiZpravy, 10 * MIN);
 setInterval(dalsiZprava, 14000);
