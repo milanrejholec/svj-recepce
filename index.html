@@ -46,6 +46,7 @@
   header { padding: 0 4px; } header img { height: 180px; filter: var(--logo-filter); transition: filter .8s; }
   .cas { text-align: right; }
   .cas .hod { font: 600 120px/1 Montserrat, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .cas .hod .dv { font-variant-numeric: normal; font-feature-settings: normal; display: inline-block; margin: 0 .04em; transform: translateY(-.07em); }  /* dvojtečka uprostřed výšky číslic */
   .cas .sv { font: 500 22px Montserrat, sans-serif; color: var(--accent); margin-top: 6px; }
   .tr { display: flex; align-items: center; gap: 18px; }
   .aq { font-size: 17px; line-height: 1.3; color: var(--muted); display: grid; grid-template-columns: auto auto; column-gap: .8em; white-space: nowrap; }
@@ -198,7 +199,8 @@ const nacti = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (
 let slunce = null; // {vychod: Date, zapad: Date}
 function hodiny() {
   const d = new Date();
-  $("hod").textContent = d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" });
+  const [hh, mm] = d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" }).split(":");
+  $("hod").innerHTML = `${hh}<span class="dv">:</span>${mm}`;
   $("den").textContent = d.toLocaleDateString("cs-CZ", { weekday: "long", day: "numeric", month: "long" });
   const sv = jmeniny && jmeniny[String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0")];
   $("svatek").textContent = !sv ? "" : sv[1] ? sv[1].split(", ")[0] + (sv[0] ? " · svátek má " + sv[0] : "") : "Svátek má " + sv[0];
