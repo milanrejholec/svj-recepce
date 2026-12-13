@@ -48,15 +48,15 @@
   .cas .hod { font: 600 120px/1 Montserrat, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .cas .sv { font: 500 22px Montserrat, sans-serif; color: var(--accent); margin-top: 6px; }
   .tr { display: flex; align-items: center; gap: 18px; }
-  .aq { font-size: 17px; line-height: 1.3; color: var(--muted); }
-  .aq > div { white-space: nowrap; }
+  .aq { font-size: 17px; line-height: 1.3; color: var(--muted); display: grid; grid-template-columns: auto auto; column-gap: .8em; white-space: nowrap; }
+  .aq > div { display: contents; }  /* popisky v jednom sloupci, hodnoty v druhém */
   .aq b { font-weight: 600; color: var(--ink); }
   .aq i { display: inline-block; width: .62em; height: .62em; border-radius: 50%; margin-right: .35em; vertical-align: .02em; }
   .cas .den { font: 500 32px Montserrat, sans-serif; color: var(--muted); margin-top: 10px; }
 
   /* počasí */
   .pocasi { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; padding: var(--pad); align-items: center; }
-  .ted { display: flex; align-items: center; gap: 22px; border-right: 1px solid var(--line); height: 100%; padding-right: 24px; }
+  .ted { display: flex; align-items: center; gap: 22px; border-right: 1px solid var(--line); height: 100%; padding-right: 32px; margin-right: 12px; }
   .ted svg { width: 120px; height: 120px; flex: none; }
   .ted .t { font: 600 84px/1 Montserrat, sans-serif; }
   .ted .p { font-size: 19px; color: var(--muted); margin-top: 6px; line-height: 1.4; white-space: nowrap; }
