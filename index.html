@@ -324,11 +324,17 @@ function rolovani(okno, pas, obsah) {
     { transform: `translateY(${-delka}px)`, offset: 1 },
   ], { duration: stani + jizda, iterations: Infinity, easing: "linear" });
 }
+/* Seznam z portálu SVJ (větev data) má přednost; dokud tam není (404), platí firmy.json z repozitáře. Při výpadku zůstává poslední známý. */
 async function firmy() {
   try {
-    const r = await fetch("firmy.json?t=" + Date.now(), { cache: "no-store" });
+    const zaklad = FVE.replace("fve.json", "");
+    let r = await fetch(zaklad + "portal-firmy.json?t=" + Date.now(), { cache: "no-store" });
+    const portal = r.ok;
+    if (r.status === 404) r = await fetch("firmy.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json(); uloz("firmy", d); vykresliFirmy(d);
+    const d = await r.json();
+    if (portal) for (const j of d.jednotky) for (const f of j.firmy) if (f.logo) f.logo = zaklad + f.logo;
+    uloz("firmy", d); vykresliFirmy(d);
   } catch (e) { const d = nacti("firmy"); if (d) vykresliFirmy(d); }
 }
 
@@ -522,11 +528,14 @@ async function nactiVystrahy() {
     const d = await r.json(); vystrahy = d.vystrahy || []; uloz("vystrahy", vystrahy);
   } catch (e) { vystrahy = nacti("vystrahy") || []; }
 }
+/* Oznámení z portálu SVJ (větev data) a ručně zapsaná v oznameni.json se ukazují společně. */
 async function nactiOznameni() {
   try {
-    const r = await fetch("oznameni.json?t=" + Date.now(), { cache: "no-store" });
+    const [r, p] = await Promise.all([fetch("oznameni.json?t=" + Date.now(), { cache: "no-store" }),
+      fetch(FVE.replace("fve.json", "portal-oznameni.json") + "?t=" + Date.now(), { cache: "no-store" })]);
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json(); oznameni = d.oznameni || []; uloz("oznameni", oznameni);
+    if (!p.ok && p.status !== 404) throw new Error(p.status);
+    oznameni = ((await r.json()).oznameni || []).concat(p.ok ? (await p.json()).oznameni || [] : []); uloz("oznameni", oznameni);
   } catch (e) { oznameni = nacti("oznameni") || []; }
 }
 function ukazOznameni() {

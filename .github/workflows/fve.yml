@@ -37,11 +37,20 @@ jobs:
           DISPLAY_TOKEN: ${{ secrets.DISPLAY_TOKEN }}
         continue-on-error: true
         run: python3 scripts/voda.py /tmp/voda.json
+      - name: Firmy a oznámení (portál SVJ)
+        env:
+          PORTAL_URL: ${{ secrets.PORTAL_URL }}
+          DISPLAY_TOKEN: ${{ secrets.DISPLAY_TOKEN }}
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 -b data "https://github.com/${{ github.repository }}.git" /tmp/minule || mkdir -p /tmp/minule
+          python3 scripts/portal.py /tmp/minule /tmp/portal
       - name: Publikovat do větve data (jediný commit, bez historie)
         run: |
           cd /tmp && mkdir pub && cd pub && cp /tmp/fve.json /tmp/mhd.json /tmp/ovzdusi.json /tmp/vystrahy.json /tmp/voda.json . 2>/dev/null || true
           ls *.json
-          git init -q -b data && git add *.json
+          cp -r /tmp/portal/. . 2>/dev/null || true
+          git init -q -b data && git add -A
           git -c user.name=svj-bot -c user.email=svj-bot@users.noreply.github.com commit -qm "fve $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
       - name: Udržet plánovač aktivní (GitHub vypíná cron po 60 dnech bez commitu)
